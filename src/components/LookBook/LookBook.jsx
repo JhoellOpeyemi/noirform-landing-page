@@ -1,0 +1,115 @@
+// library/hook import
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+
+import "./lookbook.css";
+
+// asset import
+import vid1 from "/assets/lookbook-vid-1.mp4";
+import vid2 from "/assets/lookbook-vid-2.mp4";
+import vid3 from "/assets/lookbook-vid-3.mp4";
+import vid4 from "/assets/lookbook-vid-4.mp4";
+import vid5 from "/assets/lookbook-vid-5.mp4";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
+
+const LookBook = () => {
+  //   const [reveal, setReveal] = useState(false);
+  const lookbookRef = useRef();
+  const tl = useRef();
+  const cardsTl = useRef();
+
+  const videos = [vid1, vid2, vid3, vid4, vid5];
+
+  //   reveal section on scroll
+  useGSAP(() => {
+    const titles = document.querySelectorAll(".lookbook-title");
+
+    titles.forEach((title) => {
+      const split = new SplitText(title, { type: "chars" });
+
+      split.chars.forEach((char) => {
+        char.classList.add("char");
+      });
+    });
+
+    const cards = gsap.utils.toArray(".lookbook-card");
+
+    tl.current = gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: lookbookRef.current,
+          start: "top top",
+          end: () => `${cards.length * 100}%`,
+          scrub: 2,
+          pin: ".lookbook-content-wrapper",
+          invalidateOnRefresh: true,
+        },
+      })
+      .to(".lookbook-title .char", {
+        opacity: 1,
+        y: "0%",
+        duration: 0.75,
+        stagger: { each: 0.01, from: "start" },
+      })
+      .from(".lookbook-text", {
+        opacity: 0,
+        y: "12%",
+      })
+      .from(".lookbook-card", {
+        clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)",
+        duration: 1.5,
+        stagger: {
+          each: 0.2,
+          from: "start",
+        },
+      });
+  }, [{ scope: lookbookRef.current }]);
+
+  return (
+    <>
+      <section
+        className="section-container lookbook-container"
+        ref={lookbookRef}
+      >
+        <div className="lookbook-content-wrapper">
+          <div className="lookbook-title">
+            <h2 className="section-title">Lookbook '25:</h2>
+            <h3 className="section-subtitle">Behind the streets</h3>
+          </div>
+
+          <div className="lookbook-text">
+            <p>
+              Shot in downtown Tokyo and Johannesburg, the “Behind the Streets”
+              lookbook captures the mood of NOIRFORM: movement, identity, and
+              power.
+            </p>
+          </div>
+
+          <div className="lookbook-media-wrapper">
+            <div className="lookbook-media">
+              {videos.map((vid, index) => {
+                return (
+                  <div className="lookbook-card" key={index}>
+                    <video
+                      src={vid}
+                      className="lookbook-vid"
+                      autoPlay
+                      loop
+                      muted
+                    ></video>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default LookBook;
