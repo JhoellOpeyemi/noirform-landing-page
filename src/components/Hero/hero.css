@@ -161,6 +161,7 @@
   .hero-image {
     top: 10rem;
     width: 100%;
+    z-index: 4;
   }
 
   .hero-subtitle {
@@ -169,18 +170,19 @@
 
   .ctas {
     bottom: 13rem;
+    z-index: 5;
   }
 }
 
 @media screen and (max-width: 500px) {
   .first-row {
-    top: 20%;
+    top: 22.5%;
   }
 
   .second-row {
     justify-content: center;
     gap: 2rem;
-    top: 26%;
+    top: 27.75%;
   }
 
   .second-row .street {
@@ -188,7 +190,7 @@
   }
 
   .third-row {
-    top: 33%;
+    top: 34%;
   }
 
   .hero-image {

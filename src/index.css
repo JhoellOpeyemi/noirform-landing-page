@@ -134,12 +134,12 @@ button {
   opacity: 1;
 }
 
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 768px) {
   p {
     font-size: 0.875rem;
   }
 
   .section-container {
-    padding: 4rem 0;
+    padding: 5rem 0;
   }
 }

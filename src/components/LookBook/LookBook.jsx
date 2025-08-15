@@ -20,12 +20,13 @@ const LookBook = () => {
   //   const [reveal, setReveal] = useState(false);
   const lookbookRef = useRef();
   const tl = useRef();
-  const cardsTl = useRef();
 
   const videos = [vid1, vid2, vid3, vid4, vid5];
 
   //   reveal section on scroll
   useGSAP(() => {
+    const mm = gsap.matchMedia();
+
     const titles = document.querySelectorAll(".lookbook-title");
 
     titles.forEach((title) => {
@@ -38,35 +39,107 @@ const LookBook = () => {
 
     const cards = gsap.utils.toArray(".lookbook-card");
 
-    tl.current = gsap
-      .timeline({
-        scrollTrigger: {
-          trigger: lookbookRef.current,
-          start: "top top",
-          end: () => `${cards.length * 100}%`,
-          scrub: 2,
-          pin: ".lookbook-content-wrapper",
-          invalidateOnRefresh: true,
-        },
-      })
-      .to(".lookbook-title .char", {
-        opacity: 1,
-        y: "0%",
-        duration: 0.75,
-        stagger: { each: 0.01, from: "start" },
-      })
-      .from(".lookbook-text", {
-        opacity: 0,
-        y: "12%",
-      })
-      .from(".lookbook-card", {
-        clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)",
-        duration: 1.5,
-        stagger: {
-          each: 0.2,
-          from: "start",
-        },
+    // desktop animation
+    mm.add("(min-width: 768px)", () => {
+      tl.current = gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: lookbookRef.current,
+            start: "top top",
+            end: () => `${cards.length * 100}%`,
+            scrub: 2,
+            pin: ".lookbook-content-wrapper",
+            invalidateOnRefresh: true,
+          },
+        })
+        .from(".lookbook-title .char", {
+          opacity: 0,
+          y: "50%",
+          duration: 0.75,
+          stagger: { each: 0.01, from: "start" },
+        })
+        .from(".lookbook-text", {
+          opacity: 0,
+          y: "12%",
+        })
+        .from(".lookbook-card", {
+          clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)",
+          duration: 1.5,
+          stagger: {
+            each: 0.2,
+            from: "start",
+          },
+        });
+
+      cards.forEach((card, index) => {
+        tl.current
+          .to(card, {
+            scale: 0.8 + 0.2 * (index / (cards.length - 1)),
+            delay: 0.5,
+            duration: 2,
+          })
+          .to(
+            cards[index + 1],
+            {
+              x: `-${(index + 1) * 100}%`,
+              duration: 2,
+            },
+            "<"
+          );
       });
+    });
+
+    // mobile animation
+    mm.add("(max-width: 767px)", () => {
+      tl.current = gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: lookbookRef.current,
+            start: "top top",
+            end: () => `${cards.length * 100}%`,
+            scrub: 1,
+            pin: ".lookbook-content-wrapper",
+            invalidateOnRefresh: true,
+          },
+        })
+        .from(".lookbook-title .char", {
+          opacity: 0,
+          y: "50%",
+          duration: 0.75,
+          stagger: { each: 0.01, from: "start" },
+        })
+        .from(".lookbook-text", {
+          opacity: 0,
+          y: "12%",
+        })
+        .from(".lookbook-card", {
+          clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)",
+          duration: 1.5,
+          stagger: {
+            each: 0.2,
+            from: "start",
+          },
+        });
+
+      cards.forEach((card, index) => {
+        tl.current
+          .to(card, {
+            scale: 0.8 + 0.2 * (index / (cards.length - 1)),
+            delay: 0.5,
+            duration: 2,
+          })
+          .to(
+            cards[index + 1],
+            {
+              y: `-${(index + 1) * 100}%`,
+              duration: 2,
+            },
+            "<"
+          );
+      });
+    });
+
+    return () => mm.revert();
   }, [{ scope: lookbookRef.current }]);
 
   return (
@@ -101,6 +174,7 @@ const LookBook = () => {
                       loop
                       muted
                     ></video>
+                    <div className="overlay" />
                   </div>
                 );
               })}

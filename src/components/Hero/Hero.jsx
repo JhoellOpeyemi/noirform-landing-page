@@ -4,6 +4,9 @@ import gsap from "gsap";
 import SplitText from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 
+// component import
+import Nav from "../Nav/Nav";
+
 // image import
 import heroImage from "/assets/noirform-hero-img.png";
 
@@ -36,13 +39,14 @@ const Hero = () => {
       .from(".curtain", {
         clipPath: "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)",
         ease: "power4.out",
-        duration: 0.75,
+        duration: 1,
         stagger: {
           each: 0.15,
           from: "start",
         },
       })
-      .from(".hero-image img", { opacity: 0, duration: 0.85 })
+      .from(".nav", { opacity: 0 })
+      .from(".hero-image img", { opacity: 0, duration: 0.75 })
       .from(".hero-title .char", {
         opacity: 0,
         y: "50%",
@@ -63,6 +67,7 @@ const Hero = () => {
 
   return (
     <main className="main" ref={heroRef}>
+      <Nav />
       <div className="curtain-container">
         <div className="curtain first-curtain" />
         <div className="curtain second-curtain" />

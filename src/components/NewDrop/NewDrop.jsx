@@ -17,6 +17,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP, SplitText);
 const NewDrop = () => {
   const newDropRef = useRef();
   const tl = useRef();
+  const mobileTl = useRef();
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -31,16 +32,14 @@ const NewDrop = () => {
       });
     });
 
-    mm.add("(min-width: 951px)", () => {
+    // desktop animations
+    mm.add("(min-width: 768px)", () => {
       tl.current = gsap
         .timeline({
-          defaults: {
-            //   ease: "power3.out",
-          },
           scrollTrigger: {
             trigger: newDropRef.current,
             start: "top 60%",
-            end: () => "25%",
+            end: () => "15%",
             scrub: 2,
           },
         })
@@ -65,9 +64,67 @@ const NewDrop = () => {
               from: "start",
             },
           },
-          "-=0.5"
+          "-=0.25"
         )
         .from(".explore-btn", { opacity: 0 }, "-=0.75");
+    });
+
+    // tablet animations
+    mm.add("(min-width:571px) and (max-width: 767px)", () => {
+      mobileTl.current = gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: newDropRef.current,
+            start: "top 50%",
+            end: () => "15%",
+            scrub: 1,
+          },
+        })
+        .from(".new-drop-title .char", {
+          opacity: 0,
+          y: "50%",
+          duration: 0.75,
+          stagger: { each: 0.01, from: "start" },
+        })
+        .from(".new-drop-image", {
+          clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)",
+          duration: 1,
+          stagger: {
+            each: 0.2,
+            from: "start",
+          },
+        })
+        .from(".new-drop-desc p", { opacity: 0, duration: 0.5 })
+        .from(".explore-btn", { opacity: 0 });
+    });
+
+    // mobile animations
+    mm.add("(max-width: 570px)", () => {
+      mobileTl.current = gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: newDropRef.current,
+            start: "top 50%",
+            end: () => "15%",
+            scrub: 1,
+          },
+        })
+        .from(".new-drop-title .char", {
+          opacity: 0,
+          y: "50%",
+          duration: 0.75,
+          stagger: { each: 0.01, from: "start" },
+        })
+        .from(".new-drop-desc p", { opacity: 0, duration: 0.5 })
+        .from(".new-drop-image", {
+          clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)",
+          duration: 1,
+          stagger: {
+            each: 0.2,
+            from: "start",
+          },
+        })
+        .from(".explore-btn", { opacity: 0 });
     });
 
     return () => mm.revert();
@@ -80,7 +137,6 @@ const NewDrop = () => {
           <h2 className="section-title">New drop:</h2>
           <h3 className="section-subtitle">
             <span>"Midnight Edge"</span>
-            <span>Capsule</span>
             <span className="break-word">— Summer '25</span>
           </h3>
         </div>

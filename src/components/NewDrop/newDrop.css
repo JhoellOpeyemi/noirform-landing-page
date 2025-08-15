@@ -95,11 +95,16 @@
     padding: 0;
   }
 
+  .new-drop-media {
+    margin-bottom: 2rem;
+  }
+
   .explore-btn {
     right: unset;
     left: 50%;
     transform: translateX(-50%);
     bottom: -2.75rem;
+    font-size: 1rem;
   }
 }
 

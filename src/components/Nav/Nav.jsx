@@ -1,5 +1,5 @@
 // library/hooks import
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
@@ -8,11 +8,18 @@ import "./nav.css";
 gsap.registerPlugin(useGSAP);
 
 const Nav = () => {
+  const [open, setOpen] = useState(false);
   const navRef = useRef();
+  const tl = useRef();
+
   const now = new Date();
 
   const hour = now.getHours();
   const minutes = now.getMinutes();
+
+  const handleNav = () => {
+    setOpen(!open);
+  };
 
   const displayTime = () => {
     if (hour > 9 && minutes > 9) {
@@ -27,10 +34,24 @@ const Nav = () => {
   };
 
   useGSAP(() => {
-    gsap.from(navRef.current, {
-      opacity: 0,
-      delay: 3,
-    });
+    if (open) {
+      console.log(open);
+      tl.current = gsap
+        .timeline({ defaults: { ease: "power4.out", duration: 0.75 } })
+        .to(".nav-links", { y: 0 })
+        .to(".nav-link", {
+          opacity: 1,
+          stagger: { each: 0.05, from: "start" },
+        });
+    } else {
+      tl.current = gsap
+        .timeline({ defaults: { ease: "power4.out", duration: 0.75 } })
+        .to(".nav-link", {
+          opacity: 0,
+          stagger: { each: 0.05, from: "end" },
+        })
+        .to(".nav-links", { y: "-100%" });
+    }
   }, [{ scope: navRef.current }]);
 
   return (
@@ -38,7 +59,7 @@ const Nav = () => {
       <div className="container">
         <h1 className="logo">Noirform</h1>
 
-        <div className="nav-links">
+        <div className={open ? "nav-links open" : "nav-links"}>
           <a href="#" className="nav-link">
             Home
           </a>
@@ -55,7 +76,9 @@ const Nav = () => {
 
         <p className="time">{displayTime()}</p>
 
-        <button className="menu">Menu</button>
+        <button className="menu" onClick={handleNav}>
+          {open ? "Close" : "Menu"}
+        </button>
       </div>
     </nav>
   );
