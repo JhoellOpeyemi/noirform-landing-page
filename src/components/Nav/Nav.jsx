@@ -34,24 +34,30 @@ const Nav = () => {
   };
 
   useGSAP(() => {
-    if (open) {
-      console.log(open);
-      tl.current = gsap
-        .timeline({ defaults: { ease: "power4.out", duration: 0.75 } })
-        .to(".nav-links", { y: 0 })
-        .to(".nav-link", {
-          opacity: 1,
-          stagger: { each: 0.05, from: "start" },
-        });
-    } else {
-      tl.current = gsap
-        .timeline({ defaults: { ease: "power4.out", duration: 0.75 } })
-        .to(".nav-link", {
-          opacity: 0,
-          stagger: { each: 0.05, from: "end" },
-        })
-        .to(".nav-links", { y: "-100%" });
-    }
+    const mm = gsap.matchMedia();
+
+    mm.add("(max-width: 700px)", () => {
+      if (open) {
+        console.log(open);
+        tl.current = gsap
+          .timeline({ defaults: { ease: "power4.out", duration: 0.75 } })
+          .to(".nav-links", { y: 0 })
+          .to(".nav-link", {
+            opacity: 1,
+            stagger: { each: 0.05, from: "start" },
+          });
+      } else {
+        tl.current = gsap
+          .timeline({ defaults: { ease: "power4.out", duration: 0.75 } })
+          .to(".nav-link", {
+            opacity: 0,
+            stagger: { each: 0.05, from: "end" },
+          })
+          .to(".nav-links", { y: "-100%" });
+      }
+    });
+
+    return () => mm.revert();
   }, [{ scope: navRef.current }]);
 
   return (
