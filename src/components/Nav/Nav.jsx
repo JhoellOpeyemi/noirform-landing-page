@@ -22,13 +22,13 @@ const Nav = () => {
   };
 
   const displayTime = () => {
-    if (hour > 9 && minutes > 9) {
+    if (hour >= 10 && minutes >= 10) {
       return `${hour}:${minutes}`;
-    } else if (hour > 9 && minutes < 9) {
+    } else if (hour >= 10 && minutes < 10) {
       return `${hour}:0${minutes}`;
-    } else if (hour < 9 && minutes > 9) {
+    } else if (hour < 10 && minutes >= 10) {
       return `0${hour}:${minutes}`;
-    } else if (hour < 9 && minutes < 9) {
+    } else if (hour < 10 && minutes < 10) {
       return `0${hour}:0${minutes}`;
     }
   };
