@@ -22,6 +22,7 @@
 .new-drop-media {
   margin-top: 4rem;
   position: relative;
+  user-select: none;
 }
 
 .new-drop-images {

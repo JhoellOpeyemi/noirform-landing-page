@@ -38,9 +38,8 @@ const Nav = () => {
 
     mm.add("(max-width: 700px)", () => {
       if (open) {
-        console.log(open);
         tl.current = gsap
-          .timeline({ defaults: { ease: "power4.out", duration: 0.75 } })
+          .timeline({ defaults: { duration: 0.75 } })
           .to(".nav-links", { y: 0 })
           .to(".nav-link", {
             opacity: 1,
@@ -48,7 +47,7 @@ const Nav = () => {
           });
       } else {
         tl.current = gsap
-          .timeline({ defaults: { ease: "power4.out", duration: 0.75 } })
+          .timeline({ defaults: { duration: 0.75 } })
           .to(".nav-link", {
             opacity: 0,
             stagger: { each: 0.05, from: "end" },

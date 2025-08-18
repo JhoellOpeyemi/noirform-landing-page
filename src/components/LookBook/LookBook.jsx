@@ -17,9 +17,9 @@ import vid5 from "/assets/lookbook-vid-5.mp4";
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
 const LookBook = () => {
-  //   const [reveal, setReveal] = useState(false);
   const lookbookRef = useRef();
-  const tl = useRef();
+  const textTl = useRef();
+  const cardsTl = useRef();
 
   const videos = [vid1, vid2, vid3, vid4, vid5];
 
@@ -41,15 +41,14 @@ const LookBook = () => {
 
     // desktop animation
     mm.add("(min-width: 768px)", () => {
-      tl.current = gsap
+      // text timeline
+      textTl.current = gsap
         .timeline({
           scrollTrigger: {
             trigger: lookbookRef.current,
-            start: "top top",
-            end: () => `${cards.length * 100}%`,
+            start: "top 55%",
+            end: "top 15%",
             scrub: 2,
-            pin: ".lookbook-content-wrapper",
-            invalidateOnRefresh: true,
           },
         })
         .from(".lookbook-title .char", {
@@ -61,6 +60,19 @@ const LookBook = () => {
         .from(".lookbook-text", {
           opacity: 0,
           y: "12%",
+          duration: 0.75,
+        });
+
+      // cards timeline
+      cardsTl.current = gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".lookbook-media-wrapper",
+            start: "top 35%",
+            end: () => `${cards.length * 100}%`,
+            pin: lookbookRef.current,
+            scrub: 2,
+          },
         })
         .from(".lookbook-card", {
           clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)",
@@ -72,7 +84,7 @@ const LookBook = () => {
         });
 
       cards.forEach((card, index) => {
-        tl.current
+        cardsTl.current
           .to(card, {
             scale: 0.8 + 0.2 * (index / (cards.length - 1)),
             delay: 0.5,
@@ -91,15 +103,14 @@ const LookBook = () => {
 
     // mobile animation
     mm.add("(max-width: 767px)", () => {
-      tl.current = gsap
+      // text timeline
+      textTl.current = gsap
         .timeline({
           scrollTrigger: {
             trigger: lookbookRef.current,
-            start: "top top",
-            end: () => `${cards.length * 100}%`,
-            scrub: 1,
-            pin: ".lookbook-content-wrapper",
-            invalidateOnRefresh: true,
+            start: "top 55%",
+            end: "top 15%",
+            scrub: 2,
           },
         })
         .from(".lookbook-title .char", {
@@ -111,6 +122,19 @@ const LookBook = () => {
         .from(".lookbook-text", {
           opacity: 0,
           y: "12%",
+          duration: 0.75,
+        });
+
+      // cards timeline
+      cardsTl.current = gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".lookbook-media-wrapper",
+            start: "top 35%",
+            end: () => `${cards.length * 100}%`,
+            pin: lookbookRef.current,
+            scrub: 2,
+          },
         })
         .from(".lookbook-card", {
           clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)",
@@ -122,7 +146,7 @@ const LookBook = () => {
         });
 
       cards.forEach((card, index) => {
-        tl.current
+        cardsTl.current
           .to(card, {
             scale: 0.8 + 0.2 * (index / (cards.length - 1)),
             delay: 0.5,
