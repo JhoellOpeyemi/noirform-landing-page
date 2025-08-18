@@ -76,7 +76,7 @@ const NewDrop = () => {
           scrollTrigger: {
             trigger: newDropRef.current,
             start: "top 50%",
-            end: () => "40%",
+            end: () => "30%",
             scrub: 2,
           },
         })
@@ -105,7 +105,7 @@ const NewDrop = () => {
           scrollTrigger: {
             trigger: newDropRef.current,
             start: "top 50%",
-            end: () => "40%",
+            end: () => "30%",
             scrub: 2,
           },
         })
