@@ -76,14 +76,14 @@ const NewDrop = () => {
           scrollTrigger: {
             trigger: newDropRef.current,
             start: "top 50%",
-            end: () => "25%",
+            end: () => "40%",
             scrub: 2,
           },
         })
         .from(".new-drop-title .char", {
           opacity: 0,
           y: "50%",
-          duration: 0.75,
+          duration: 1,
           stagger: { each: 0.01, from: "start" },
         })
         .from(".new-drop-image", {
@@ -105,14 +105,14 @@ const NewDrop = () => {
           scrollTrigger: {
             trigger: newDropRef.current,
             start: "top 50%",
-            end: () => "25%",
+            end: () => "40%",
             scrub: 2,
           },
         })
         .from(".new-drop-title .char", {
           opacity: 0,
           y: "50%",
-          duration: 0.75,
+          duration: 1,
           stagger: { each: 0.01, from: "start" },
         })
         .from(".new-drop-desc p", { opacity: 0, duration: 1 })
