@@ -39,7 +39,7 @@ const NewDrop = () => {
           scrollTrigger: {
             trigger: newDropRef.current,
             start: "top 60%",
-            end: () => "15%",
+            end: () => "20%",
             scrub: 2,
           },
         })
@@ -76,8 +76,8 @@ const NewDrop = () => {
           scrollTrigger: {
             trigger: newDropRef.current,
             start: "top 50%",
-            end: () => "15%",
-            scrub: 1,
+            end: () => "25%",
+            scrub: 2,
           },
         })
         .from(".new-drop-title .char", {
@@ -88,13 +88,13 @@ const NewDrop = () => {
         })
         .from(".new-drop-image", {
           clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)",
-          duration: 1,
+          duration: 2,
           stagger: {
             each: 0.2,
             from: "start",
           },
         })
-        .from(".new-drop-desc p", { opacity: 0, duration: 0.5 })
+        .from(".new-drop-desc p", { opacity: 0, duration: 1 })
         .from(".explore-btn", { opacity: 0 });
     });
 
@@ -105,8 +105,8 @@ const NewDrop = () => {
           scrollTrigger: {
             trigger: newDropRef.current,
             start: "top 50%",
-            end: () => "15%",
-            scrub: 1,
+            end: () => "25%",
+            scrub: 2,
           },
         })
         .from(".new-drop-title .char", {
@@ -115,10 +115,10 @@ const NewDrop = () => {
           duration: 0.75,
           stagger: { each: 0.01, from: "start" },
         })
-        .from(".new-drop-desc p", { opacity: 0, duration: 0.5 })
+        .from(".new-drop-desc p", { opacity: 0, duration: 1 })
         .from(".new-drop-image", {
           clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)",
-          duration: 1,
+          duration: 2,
           stagger: {
             each: 0.2,
             from: "start",
